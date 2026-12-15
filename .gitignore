@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Runtime uploaded media (keep directory structure)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Runtime orders & newsletter leads
+content/orders.json
+content/newsletter.json
+
+# Misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

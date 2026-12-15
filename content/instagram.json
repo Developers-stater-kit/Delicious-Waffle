@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ig-1",
+    "handle": "@delicioushouse",
+    "caption": "Morning iron test — crisp caramelised grid.",
+    "image": "/uploads/starter/ig-1.webp",
+    "imageAlt": "Close-up of freshly pressed waffle grid",
+    "permalink": "https://instagram.com",
+    "featuredSpan": true,
+    "order": 1
+  },
+  {
+    "id": "ig-2",
+    "handle": "@delicioushouse",
+    "caption": "Hot fudge pour over Midnight Chocolate.",
+    "image": "/uploads/starter/ig-2.webp",
+    "imageAlt": "Dark chocolate fudge pouring onto waffle",
+    "permalink": "https://instagram.com",
+    "featuredSpan": false,
+    "order": 2
+  },
+  {
+    "id": "ig-3",
+    "handle": "@delicioushouse",
+    "caption": "Berry cream swirl under afternoon window light.",
+    "image": "/uploads/starter/ig-3.webp",
+    "imageAlt": "Strawberry waffle on sunlit café table",
+    "permalink": "https://instagram.com",
+    "featuredSpan": true,
+    "order": 3
+  },
+  {
+    "id": "ig-4",
+    "handle": "@delicioushouse",
+    "caption": "Double espresso pulled for the afternoon rush.",
+    "image": "/uploads/starter/ig-4.webp",
+    "imageAlt": "Espresso extraction next to warm waffle",
+    "permalink": "https://instagram.com",
+    "featuredSpan": false,
+    "order": 4
+  },
+  {
+    "id": "ig-5",
+    "handle": "@delicioushouse",
+    "caption": "Biscoff crumb and sea salt finish.",
+    "image": "/uploads/starter/ig-5.webp",
+    "imageAlt": "Biscoff waffle dusted with speculoos crumbs",
+    "permalink": "https://instagram.com",
+    "featuredSpan": false,
+    "order": 5
+  },
+  {
+    "id": "ig-6",
+    "handle": "@delicioushouse",
+    "caption": "Late-night counter stack before close.",
+    "image": "/uploads/starter/ig-6.webp",
+    "imageAlt": "Stack of golden waffles on ceramic plate",
+    "permalink": "https://instagram.com",
+    "featuredSpan": false,
+    "order": 6
+  }
+]

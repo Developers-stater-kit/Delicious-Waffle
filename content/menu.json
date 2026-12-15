@@ -1,0 +1,68 @@
+[
+  {
+    "id": "menu-midnight-chocolate",
+    "name": "Midnight Chocolate",
+    "category": "Loaded",
+    "price": 280,
+    "description": "Dark cocoa batter, glossy hot fudge, vanilla bean scoop, flaky sea salt.",
+    "image": "/uploads/starter/sig-chocolate.webp",
+    "imageAlt": "Midnight Chocolate waffle with fudge and vanilla scoop",
+    "available": true,
+    "order": 1
+  },
+  {
+    "id": "menu-strawberry-swirl",
+    "name": "Strawberry Swirl",
+    "category": "Fruity",
+    "price": 260,
+    "description": "Buttermilk press, macerated strawberries, berry cream, white choc drizzle.",
+    "image": "/uploads/starter/sig-strawberry.webp",
+    "imageAlt": "Strawberry Swirl buttermilk waffle",
+    "available": true,
+    "order": 2
+  },
+  {
+    "id": "menu-biscoff-crunch",
+    "name": "Biscoff Crunch",
+    "category": "Loaded",
+    "price": 290,
+    "description": "Brown-sugar waffle, warm Biscoff butter, salted caramel, biscuit crumb.",
+    "image": "/uploads/starter/sig-biscoff.webp",
+    "imageAlt": "Biscoff Crunch caramelized waffle",
+    "available": true,
+    "order": 3
+  },
+  {
+    "id": "menu-cultured-butter-maple",
+    "name": "Cultured Butter & Maple",
+    "category": "Classic",
+    "price": 210,
+    "description": "Crisp pearl-sugar liege waffle with whipped salted butter and amber maple.",
+    "image": "/uploads/starter/menu-classic.webp",
+    "imageAlt": "Classic golden waffle with melting butter pad",
+    "available": true,
+    "order": 4
+  },
+  {
+    "id": "menu-mango-pistachio",
+    "name": "Alphonso & Cream",
+    "category": "Fruity",
+    "price": 270,
+    "description": "Golden vanilla waffle, chilled mango compote, mascarpone, roasted pistachio.",
+    "image": "/uploads/starter/menu-fruity.webp",
+    "imageAlt": "Fruity waffle topped with seasonal fruit and cream",
+    "available": true,
+    "order": 5
+  },
+  {
+    "id": "menu-espresso-tonic",
+    "name": "Iced Espresso Tonic",
+    "category": "Drinks",
+    "price": 180,
+    "description": "Double ristretto pulled over craft botanical tonic and expressed orange peel.",
+    "image": "/uploads/starter/menu-drink.webp",
+    "imageAlt": "Layered iced espresso tonic in clear glass",
+    "available": true,
+    "order": 6
+  }
+]

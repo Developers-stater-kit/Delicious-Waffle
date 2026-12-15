@@ -1,0 +1,288 @@
+/* ==========================================================================
+   DeliciousHouse — Reviews, Instagram Wall & Responsive Rules
+   ========================================================================== */
+
+/* 8. Reviews */
+.dh-reviews {
+  background-color: var(--reviews-bg);
+  color: #2B1810;
+  overflow: hidden;
+}
+
+.dh-reviews .dh-eyebrow {
+  color: #6B4A36;
+}
+
+.dh-reviews__header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--sp-6);
+  margin-bottom: var(--sp-12);
+}
+
+.dh-reviews__h2 {
+  font-family: var(--font-bricolage), sans-serif;
+  font-weight: 800;
+  font-size: clamp(48px, 8vw, 124px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  max-width: 13ch;
+}
+
+.dh-reviews__full-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.dh-reviews__scribble {
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 100%;
+  height: 18px;
+  color: #C7324F;
+}
+
+.dh-reviews__sticker {
+  position: relative;
+  flex-shrink: 0;
+  background-color: #C7324F;
+  color: #FFFFFF;
+}
+
+.dh-reviews__outline {
+  position: absolute;
+  top: 48%;
+  left: 0;
+  font-family: var(--font-bricolage), sans-serif;
+  font-weight: 800;
+  font-size: clamp(100px, 18vw, 260px);
+  line-height: 0.85;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(43, 24, 16, 0.14);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dh-reviews__sprinkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dh-sprinkle {
+  position: absolute;
+  width: 24px;
+  height: 10px;
+  border-radius: var(--r-pill);
+}
+
+.dh-reviews__track {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-6);
+  padding-bottom: var(--sp-16);
+}
+
+.dh-review-card {
+  position: relative;
+  padding: 28px;
+  border: 1.5px solid #2B1810;
+  border-radius: var(--r-card);
+  box-shadow: 8px 8px 0 #2B1810;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+}
+
+.dh-review-card:hover {
+  transform: rotate(0deg) scale(1.05) !important;
+  box-shadow: 14px 14px 0 #2B1810;
+  z-index: 10;
+}
+
+.dh-review-card--cream { background-color: var(--review-cream); }
+.dh-review-card--strawberry { background-color: var(--review-berry); }
+.dh-review-card--caramel { background-color: var(--review-caramel); }
+
+.dh-review-card--0 { transform: rotate(-3deg); margin-top: 48px; }
+.dh-review-card--1 { transform: rotate(2deg); margin-top: 0; }
+.dh-review-card--2 { transform: rotate(-1.5deg); margin-top: 72px; }
+.dh-review-card--3 { transform: rotate(3deg); margin-top: 16px; }
+
+.dh-review-card__quote-mark {
+  position: absolute;
+  top: 10px;
+  right: 22px;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 72px;
+  line-height: 1;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.dh-review-card__stars {
+  display: flex;
+  gap: 4px;
+  color: #C7324F;
+}
+
+.dh-review-card__author {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.dh-review-card__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.dh-review-card__avatar--chocolate {
+  background-color: #2B1810;
+  color: #FFF6E6;
+}
+
+.dh-review-card__avatar--butter {
+  background-color: #FFD25A;
+  color: #2B1810;
+  border: 1.5px solid #2B1810;
+}
+
+.dh-reviews__swipe-hint {
+  display: none;
+  margin-top: var(--sp-4);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* 9. Instagram Wall */
+.dh-ig__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  margin-bottom: var(--sp-12);
+}
+
+.dh-ig__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 260px;
+  gap: var(--sp-4);
+}
+
+.dh-ig-tile {
+  position: relative;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background-color: var(--surface-2);
+}
+
+.dh-ig-tile--tall {
+  grid-row: span 2;
+}
+
+.dh-ig-tile__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.dh-ig-tile:hover .dh-ig-tile__img {
+  transform: scale(1.07);
+}
+
+.dh-ig-tile__chip {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  transform: translateY(14px);
+  opacity: 0;
+  transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+
+.dh-ig-tile:hover .dh-ig-tile__chip {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@media (max-width: 1023px) {
+  .dh-reviews__sticker { display: none; }
+  .dh-reviews__track {
+    display: flex;
+    gap: var(--sp-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 12px;
+    padding-right: 12px;
+  }
+  .dh-review-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    transform: none !important;
+    margin-top: 0 !important;
+    box-shadow: 6px 6px 0 #2B1810;
+  }
+  .dh-reviews__swipe-hint { display: block; }
+}
+
+@media (max-width: 767px) {
+  .dh-ig__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 170px;
+  }
+  .dh-ig-tile--tall { grid-row: span 1; }
+  .dh-ig-tile__chip {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 420px) {
+  .dh-reviews__h2 {
+    font-size: clamp(34px, 10.5vw, 48px);
+  }
+  .dh-review-card {
+    flex: 0 0 88%;
+    padding: 20px;
+  }
+  .dh-ig__grid {
+    grid-auto-rows: 145px;
+    gap: 10px;
+  }
+  .dh-ig-tile__chip {
+    left: 8px;
+    bottom: 8px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+}

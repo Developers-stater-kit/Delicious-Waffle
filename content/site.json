@@ -1,0 +1,87 @@
+{
+  "brand": {
+    "name": "DeliciousHouse",
+    "tagline": "Waffles · Coffee · Good chaos",
+    "handle": "@delicioushouse",
+    "hashtag": "#DeliciousHouse",
+    "currencySymbol": "₹",
+    "marqueeTop": [
+      "Midnight Chocolate",
+      "Strawberry Swirl",
+      "Biscoff Crunch",
+      "Salted Caramel Classic",
+      "Double Berry Press",
+      "Espresso Fold"
+    ],
+    "marqueeBottom": "Pressed to order ✦ Open late ✦ Built for the ’gram ✦ Tag @delicioushouse"
+  },
+  "hero": {
+    "pill": "New",
+    "headlineLine1": "Crisp edges.",
+    "headlineLine2": "Soft centres.",
+    "headlineHighlight": "Big mood.",
+    "subCopy": "Small-batch Belgian batter pressed hot to order, stacked with dark cocoa, macerated berries, and caramelized crunch.",
+    "primaryCta": "Order now",
+    "secondaryCta": "Meet the signatures",
+    "metaItems": ["Open daily", "Pressed to order", "Dine in", "Takeaway"],
+    "stickerText": "FRESH ✦ PRESSED ✦ DAILY ✦ HOT ✦ ",
+    "image": "/uploads/starter/hero-waffle.webp",
+    "imageAlt": "Freshly pressed golden Belgian waffle stacked with butter and syrup"
+  },
+  "about": {
+    "eyebrow": "The café",
+    "heading": "A waffle bar that thinks it’s a gallery.",
+    "story": "Every iron is seasoned daily, every batter rests overnight, and every plate leaves the pass warm enough to melt cold-churned butter on contact. Drop in for a quick espresso and crisp corner, or stay past dusk for loaded midnight plates.",
+    "mainImage": "/uploads/starter/cafe-interior.webp",
+    "mainImageAlt": "Warm minimalist café counter with waffle irons and espresso bar",
+    "polaroidImage": "/uploads/starter/polaroid-waffle.webp",
+    "polaroidImageAlt": "Fresh waffle lifted straight off the cast-iron press",
+    "polaroidCaption": "fresh off the iron",
+    "points": [
+      {
+        "icon": "flame",
+        "title": "Pressed to order",
+        "description": "Zero heat lamps. Your batter hits seasoned cast iron the moment you tap order."
+      },
+      {
+        "icon": "camera",
+        "title": "Built for the ’gram",
+        "description": "Natural daylight tables, matte ceramic plates, and pours worth framing."
+      },
+      {
+        "icon": "coffee",
+        "title": "Stay a while",
+        "description": "Specialty roast espresso, late-evening playlists, and corner booths made for lingering."
+      }
+    ]
+  },
+  "findUs": {
+    "eyebrow": "Find us",
+    "heading": "Come hungry.",
+    "addressLine1": "Your Café Street Address (Edit in /admin)",
+    "addressLine2": "Neighbourhood, City · PIN",
+    "phone": "Add phone in /admin",
+    "email": "hello@delicioushouse.example",
+    "googleMapsUrl": "https://maps.google.com",
+    "googleMapsEmbedUrl": "",
+    "hours": [
+      { "days": "Mon – Thu", "time": "10:00 – 22:30" },
+      { "days": "Fri – Sun", "time": "09:00 – 23:30" }
+    ]
+  },
+  "footer": {
+    "whatsappEyebrow": "WhatsApp line",
+    "whatsappLabel": "Message us directly for custom boxes, party drops & live queries.",
+    "whatsappNumber": "+91 00000 00000",
+    "whatsappDefaultMessage": "Hey DeliciousHouse! I would like to ask about waffles / custom orders.",
+    "instagramUrl": "https://instagram.com",
+    "tiktokUrl": "https://tiktok.com",
+    "copyrightYear": "2026"
+  },
+  "policies": {
+    "foodSafetyTitle": "Food Safety, Hygiene & Allergens",
+    "foodSafetyBody": "All waffles at DeliciousHouse are pressed fresh to order on seasoned cast-iron plates. Our classic batters contain wheat gluten, dairy, and eggs, and our kitchen handles tree nuts (pistachio, hazelnut), soy, and speculoos wheat biscuits. Cross-contact may occur. Please inform our counter team or add a note to your order before placing it.",
+    "termsTitle": "Terms & Conditions",
+    "termsBody": "Pickup orders are pressed hot upon confirmation or arrival at the café counter. Prices are displayed in local currency. For bulk boxes, event catering, or order changes, please message our WhatsApp line at least 2 hours before pickup."
+  }
+}

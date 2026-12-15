@@ -1,0 +1,47 @@
+[
+  {
+    "id": "sig-midnight-chocolate",
+    "indexLabel": "01 / 03 · Signature",
+    "theme": "chocolate",
+    "title": "MIDNIGHT CHOCOLATE",
+    "shortName": "Midnight Chocolate",
+    "description": "Dark cocoa batter pressed crisp at the edges, drenched in glossy hot fudge, crowned with a cold vanilla bean scoop and flaky sea salt.",
+    "ingredients": ["Dark cocoa batter", "Hot fudge", "Vanilla scoop", "Sea salt"],
+    "outlineWord": "cocoa",
+    "ctaLabel": "Order this one",
+    "menuItemId": "menu-midnight-chocolate",
+    "image": "/uploads/starter/sig-chocolate.webp",
+    "imageAlt": "Midnight Chocolate waffle topped with vanilla ice cream and hot fudge",
+    "order": 1
+  },
+  {
+    "id": "sig-strawberry-swirl",
+    "indexLabel": "02 / 03 · Signature",
+    "theme": "strawberry",
+    "title": "Strawberry Swirl",
+    "shortName": "Strawberry Swirl",
+    "description": "Tender buttermilk waffle folded with macerated strawberries, whipped strawberry cream, and warm white chocolate ribbons.",
+    "ingredients": ["Buttermilk", "Strawberries", "Strawberry cream", "White choc"],
+    "outlineWord": "berry",
+    "ctaLabel": "Order this one",
+    "menuItemId": "menu-strawberry-swirl",
+    "image": "/uploads/starter/sig-strawberry.webp",
+    "imageAlt": "Strawberry Swirl waffle with fresh berries and strawberry cream",
+    "order": 2
+  },
+  {
+    "id": "sig-biscoff-crunch",
+    "indexLabel": "03 / 03 · Signature",
+    "theme": "biscoff",
+    "title": "biscoff crunch",
+    "shortName": "Biscoff Crunch",
+    "description": "Caramelized brown-sugar waffle glazed in melted Biscoff spread, salted caramel drizzle, and toasted speculoos biscuit crumb.",
+    "ingredients": ["Brown-sugar waffle", "Biscoff", "Salted caramel", "Biscuit crumb"],
+    "outlineWord": "biscoff",
+    "ctaLabel": "Order this one",
+    "menuItemId": "menu-biscoff-crunch",
+    "image": "/uploads/starter/sig-biscoff.webp",
+    "imageAlt": "Biscoff Crunch waffle with melted cookie butter and caramelized crumb",
+    "order": 3
+  }
+]

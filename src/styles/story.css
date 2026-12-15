@@ -1,0 +1,257 @@
+/* ==========================================================================
+   DeliciousHouse — Signature Waffles Pinned Story & Mobile Stack
+   ========================================================================== */
+
+.dh-story {
+  position: relative;
+  background-color: var(--scene-choc-bg);
+}
+
+.dh-story--pinned {
+  height: 3400px;
+}
+
+.dh-story__stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.dh-story__bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dh-story__bg-layer--chocolate {
+  background-color: var(--scene-choc-bg);
+  z-index: 1;
+}
+
+.dh-story__bg-layer--strawberry {
+  background-color: var(--scene-berry-bg);
+  clip-path: circle(0% at 72% 52%);
+  z-index: 2;
+}
+
+.dh-story__bg-layer--biscoff {
+  background-color: var(--scene-biscoff-bg);
+  clip-path: circle(0% at 72% 52%);
+  z-index: 3;
+}
+
+.dh-story__outline {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-bricolage), sans-serif;
+  font-weight: 800;
+  font-size: clamp(120px, 22vw, 320px);
+  line-height: 0.8;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 2px currentColor;
+  opacity: 0.18;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.dh-story__grid {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--sp-12);
+  align-items: center;
+  min-height: 540px;
+}
+
+.dh-story__copy-stack,
+.dh-story__visual-stack {
+  position: relative;
+  min-height: 440px;
+  display: grid;
+  place-items: center start;
+}
+
+.dh-story__visual-stack {
+  place-items: center;
+}
+
+.dh-story__copy-item,
+.dh-story__visual-item {
+  grid-area: 1 / 1;
+  width: 100%;
+}
+
+.dh-story__visual-item {
+  display: flex;
+  justify-content: center;
+}
+
+.dh-story__img-frame {
+  width: min(440px, 100%);
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  filter: drop-shadow(0 28px 44px rgba(15, 7, 3, 0.42));
+}
+
+.dh-story__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dh-story__title {
+  margin-block: var(--sp-4);
+}
+
+.dh-story__title--chocolate {
+  font-family: var(--font-bricolage), sans-serif;
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  font-size: clamp(60px, 9vw, 140px);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: var(--scene-choc-title);
+}
+
+.dh-story__title--strawberry {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(56px, 7vw, 112px);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--scene-berry-ink);
+}
+
+.dh-story__title--biscoff {
+  font-family: var(--font-bricolage), sans-serif;
+  font-weight: 800;
+  text-transform: lowercase;
+  font-size: clamp(60px, 9vw, 140px);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: var(--scene-biscoff-ink);
+}
+
+.dh-story__desc {
+  max-width: 44ch;
+  margin-bottom: var(--sp-6);
+}
+
+.dh-story__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-8);
+}
+
+.dh-story__pill {
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid currentColor;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.dh-story__hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  z-index: 8;
+  transition: color 0.3s var(--ease-out);
+}
+
+.dh-story__hud-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.dh-story__bar-wrap {
+  width: 220px;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background-color: currentColor;
+  opacity: 0.25;
+  position: relative;
+  overflow: hidden;
+}
+
+.dh-story__bar-fill {
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.dh-story__hud-names {
+  display: flex;
+  gap: var(--sp-4);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.dh-story-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.dh-story-card {
+  position: sticky;
+  top: 0;
+  padding: 56px var(--container-pad) 72px;
+  border-radius: var(--r-top) var(--r-top) 0 0;
+}
+
+.dh-story-card--chocolate {
+  background-color: var(--scene-choc-bg);
+  color: var(--scene-choc-ink);
+  border-radius: 0;
+}
+
+.dh-story-card--strawberry {
+  background-color: var(--scene-berry-bg);
+  color: var(--scene-berry-ink);
+}
+
+.dh-story-card--biscoff {
+  background-color: var(--scene-biscoff-bg);
+  color: var(--scene-biscoff-ink);
+}
+
+.dh-story-card__img {
+  width: min(260px, 100%);
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-pill);
+  object-fit: cover;
+  margin-bottom: var(--sp-6);
+}
+
+@media (max-width: 420px) {
+  .dh-story-card {
+    padding: 48px var(--container-pad) 56px;
+  }
+  .dh-story__title--chocolate,
+  .dh-story__title--biscoff {
+    font-size: clamp(38px, 12vw, 56px);
+  }
+  .dh-story__title--strawberry {
+    font-size: clamp(36px, 11vw, 52px);
+  }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "rev-1",
+    "author": "Verified Guest Slot 01",
+    "handle": "Edit in /admin",
+    "initials": "G1",
+    "quote": "Replace this slot in /admin with a real guest review from your Google Maps or Instagram DMs.",
+    "rating": 5,
+    "cardColor": "cream",
+    "avatarTheme": "chocolate",
+    "order": 1
+  },
+  {
+    "id": "rev-2",
+    "author": "Verified Guest Slot 02",
+    "handle": "Edit in /admin",
+    "initials": "G2",
+    "quote": "Add genuine customer feedback here via the Reviews tab in /admin — zero code edits needed.",
+    "rating": 5,
+    "cardColor": "strawberry",
+    "avatarTheme": "butter",
+    "order": 2
+  },
+  {
+    "id": "rev-3",
+    "author": "Verified Guest Slot 03",
+    "handle": "Edit in /admin",
+    "initials": "G3",
+    "quote": "Each card preserves real guest quotes with 5-star ratings and rotating signature colours.",
+    "rating": 5,
+    "cardColor": "caramel",
+    "avatarTheme": "chocolate",
+    "order": 3
+  },
+  {
+    "id": "rev-4",
+    "author": "Verified Guest Slot 04",
+    "handle": "Edit in /admin",
+    "initials": "G4",
+    "quote": "Update, reorder, or publish new reviews live from your DeliciousHouse admin dashboard.",
+    "rating": 5,
+    "cardColor": "cream",
+    "avatarTheme": "butter",
+    "order": 4
+  }
+]

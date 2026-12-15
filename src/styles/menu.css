@@ -1,0 +1,180 @@
+/* ==========================================================================
+   DeliciousHouse — Menu Grid, Filter Chips & Mobile List Cards
+   ========================================================================== */
+
+.dh-menu {
+  background-color: var(--bg);
+  border-radius: var(--r-top) var(--r-top) 0 0;
+  margin-top: -44px;
+  z-index: 12;
+}
+
+.dh-menu__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  margin-bottom: var(--sp-12);
+}
+
+.dh-menu__filters {
+  display: flex;
+  gap: var(--sp-2);
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.dh-menu__filters::-webkit-scrollbar {
+  display: none;
+}
+
+.dh-menu__filters .dh-chip {
+  flex-shrink: 0;
+}
+
+.dh-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-6);
+}
+
+.dh-menu-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.dh-menu-card__media {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  border-radius: var(--r-img);
+  overflow: hidden;
+  background-color: var(--surface-2);
+}
+
+.dh-menu-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.dh-menu-card:hover .dh-menu-card__img {
+  transform: scale(1.07);
+}
+
+.dh-menu-card__cat {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+.dh-menu-card__body {
+  padding: 6px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.dh-menu-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-3);
+}
+
+.dh-menu-card__name {
+  font-family: var(--font-bricolage), sans-serif;
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.dh-menu-card__price {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.dh-menu-card__desc {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: var(--sp-2);
+}
+
+.dh-menu-card__add {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (max-width: 1180px) {
+  .dh-menu__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .dh-menu__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .dh-menu__grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-3);
+  }
+  .dh-menu-card {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .dh-menu-card__media {
+    width: 104px;
+    height: 104px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+  }
+  .dh-menu-card__name {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dh-menu-card__media {
+    width: 88px;
+    height: 88px;
+  }
+  .dh-menu-card__cat {
+    top: 6px;
+    left: 6px;
+    min-height: 22px;
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+  .dh-menu-card__body {
+    padding: 2px 4px;
+  }
+  .dh-menu-card__name {
+    font-size: 17px;
+  }
+}
