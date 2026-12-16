@@ -1,5 +1,12 @@
+'use client';
+
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { BrandLogo } from '@/components/ui/BrandLogo';
+import {
+  canGoBackToStorefront,
+  markIntroSeen,
+} from '@/lib/navigation/introState';
 
 interface PolicyPageViewProps {
   brandName: string;
@@ -18,7 +25,16 @@ export function PolicyPageView({
   whatsappNumber,
   email,
 }: PolicyPageViewProps) {
+  const router = useRouter();
   const digits = whatsappNumber.replace(/[^\d]/g, '');
+
+  const handleBackClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    markIntroSeen();
+    if (canGoBackToStorefront()) {
+      e.preventDefault();
+      router.back();
+    }
+  };
 
   return (
     <main className="dh-section" style={{ minHeight: '100vh', paddingTop: 48 }}>
@@ -33,8 +49,12 @@ export function PolicyPageView({
             marginBottom: 48,
           }}
         >
-          <BrandLogo name={brandName} />
-          <Link href="/" className="dh-btn dh-btn--ghost dh-btn--sm">
+          <BrandLogo name={brandName} href="/" />
+          <Link
+            href="/"
+            className="dh-btn dh-btn--ghost dh-btn--sm"
+            onClick={handleBackClick}
+          >
             ← Back to café
           </Link>
         </div>

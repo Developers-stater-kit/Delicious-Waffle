@@ -8,7 +8,7 @@
 }
 
 .dh-story--pinned {
-  height: 3400px;
+  min-height: 100vh;
 }
 
 .dh-story__stage {

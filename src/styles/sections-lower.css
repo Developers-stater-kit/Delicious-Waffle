@@ -211,15 +211,23 @@
   margin-top: var(--sp-4);
 }
 
+.dh-footer__wordmark-wrap {
+  container-type: inline-size;
+  width: 100%;
+  margin-bottom: var(--sp-8);
+  overflow: hidden;
+}
+
 .dh-footer__wordmark {
   font-family: var(--font-bricolage), sans-serif;
   font-weight: 800;
-  font-size: clamp(56px, 12vw, 184px);
-  line-height: 0.88;
+  font-size: clamp(26px, 13.5cqi, 162px);
+  line-height: 1.02;
   letter-spacing: -0.06em;
   color: var(--butter);
-  margin-bottom: var(--sp-8);
-  overflow: hidden;
+  white-space: nowrap;
+  width: max-content;
+  padding-block: 0.06em;
 }
 
 .dh-footer__base {
@@ -390,7 +398,4 @@
     padding-bottom: 92px;
   }
   .dh-footer__form { flex-direction: column; }
-  .dh-footer__wordmark {
-    font-size: clamp(30px, 10.5vw, 56px);
-  }
 }

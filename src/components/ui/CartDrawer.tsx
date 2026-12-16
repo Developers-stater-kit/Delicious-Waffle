@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import { useCart } from '@/lib/cart/CartContext';
+import { isValidPhoneNumber, sanitizePhoneInput } from '@/lib/validation/phone';
 import { CloseIcon } from './Icons';
 
 interface CartDrawerProps {
@@ -48,6 +49,18 @@ export function CartDrawer({ currency }: CartDrawerProps) {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!entries.length) return;
+
+    const trimmedName = customerName.trim();
+    if (trimmedName.length < 2) {
+      setErrorMsg('Please enter your name (at least 2 characters).');
+      return;
+    }
+
+    if (!isValidPhoneNumber(customerPhone)) {
+      setErrorMsg('Please enter a valid phone number (10–15 digits, numbers only).');
+      return;
+    }
+
     setSubmitting(true);
     setErrorMsg(null);
 
@@ -56,9 +69,9 @@ export function CartDrawer({ currency }: CartDrawerProps) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          customerName,
-          customerPhone,
-          notes,
+          customerName: trimmedName,
+          customerPhone: customerPhone.trim(),
+          notes: notes.trim(),
           items: entries.map((entry) => ({
             id: entry.item.id,
             quantity: entry.quantity,
@@ -114,22 +127,113 @@ export function CartDrawer({ currency }: CartDrawerProps) {
             {lastOrder ? (
               <div
                 style={{
-                  padding: 16,
+                  padding: 20,
                   border: '1.5px solid var(--ink)',
-                  borderRadius: 20,
+                  borderRadius: 24,
                   backgroundColor: 'var(--surface)',
+                  display: 'grid',
+                  gap: 14,
                 }}
               >
-                <p className="dh-eyebrow" style={{ marginBottom: 6 }}>
+                <span
+                  className="dh-pill-badge"
+                  style={{
+                    justifySelf: 'start',
+                    backgroundColor: 'var(--butter)',
+                    color: 'var(--butter-ink)',
+                  }}
+                >
                   Order confirmed
-                </p>
-                <p style={{ fontWeight: 700, marginBottom: 6 }}>
-                  Ref: {lastOrder.id} · {currency}
-                  {lastOrder.total}
-                </p>
-                <p style={{ fontSize: 14, color: 'var(--ink-2)' }}>
-                  Pressed hot when you arrive, {lastOrder.customerName}.
-                </p>
+                </span>
+
+                <div>
+                  <h3 className="dh-menu-card__name" style={{ fontSize: 24, marginBottom: 6 }}>
+                    Thanks for ordering, {lastOrder.customerName}!
+                  </h3>
+                  <p style={{ fontSize: 15, color: 'var(--ink-2)', lineHeight: 1.5 }}>
+                    We’ve got your pickup order and will press it fresh &amp; hot when you arrive.
+                  </p>
+                </div>
+
+                <div
+                  style={{
+                    padding: 12,
+                    borderRadius: 14,
+                    backgroundColor: 'var(--bg)',
+                    border: '1px solid var(--line)',
+                    display: 'grid',
+                    gap: 8,
+                    fontSize: 14,
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                    <span style={{ color: 'var(--ink-2)' }}>Order ref</span>
+                    <span style={{ fontWeight: 700 }}>{lastOrder.id}</span>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                    <span style={{ color: 'var(--ink-2)' }}>Phone</span>
+                    <span style={{ fontWeight: 600 }}>{lastOrder.customerPhone}</span>
+                  </div>
+                  <div
+                    style={{
+                      borderTop: '1px solid var(--line)',
+                      paddingTop: 8,
+                      display: 'grid',
+                      gap: 4,
+                    }}
+                  >
+                    {lastOrder.items.map((item) => (
+                      <div
+                        key={item.id}
+                        style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}
+                      >
+                        <span>
+                          {item.quantity} × {item.name}
+                        </span>
+                        <span style={{ fontWeight: 600 }}>
+                          {currency}
+                          {item.price * item.quantity}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  {lastOrder.notes && (
+                    <div
+                      style={{
+                        borderTop: '1px solid var(--line)',
+                        paddingTop: 8,
+                        color: 'var(--ink-2)',
+                        fontSize: 13,
+                      }}
+                    >
+                      Note: {lastOrder.notes}
+                    </div>
+                  )}
+                  <div
+                    style={{
+                      borderTop: '1px solid var(--line)',
+                      paddingTop: 8,
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      fontWeight: 700,
+                      fontSize: 16,
+                    }}
+                  >
+                    <span>Total</span>
+                    <span>
+                      {currency}
+                      {lastOrder.total}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  className="dh-btn dh-btn--primary"
+                  onClick={closeDrawer}
+                >
+                  Back to menu
+                </button>
               </div>
             ) : (
               <p className="dh-lead">
@@ -217,8 +321,13 @@ export function CartDrawer({ currency }: CartDrawerProps) {
                 <input
                   className="dh-admin__input"
                   required
+                  minLength={2}
+                  autoComplete="name"
                   value={customerName}
-                  onChange={(e) => setCustomerName(e.target.value)}
+                  onChange={(e) => {
+                    setCustomerName(e.target.value);
+                    if (errorMsg) setErrorMsg(null);
+                  }}
                   placeholder="Aarav"
                 />
               </label>
@@ -226,10 +335,17 @@ export function CartDrawer({ currency }: CartDrawerProps) {
                 <span className="dh-admin__label">Phone</span>
                 <input
                   className="dh-admin__input"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   required
+                  maxLength={20}
                   value={customerPhone}
-                  onChange={(e) => setCustomerPhone(e.target.value)}
-                  placeholder="+91 ..."
+                  onChange={(e) => {
+                    setCustomerPhone(sanitizePhoneInput(e.target.value));
+                    if (errorMsg) setErrorMsg(null);
+                  }}
+                  placeholder="+91 98765 43210"
                 />
               </label>
               <label className="dh-admin__field" style={{ marginBottom: 0 }}>

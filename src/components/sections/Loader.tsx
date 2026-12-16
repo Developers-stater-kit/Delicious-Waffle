@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useLoaderAnimation } from '@/animations/useLoaderAnimation';
+import { markIntroSeen, shouldSkipIntro } from '@/lib/navigation/introState';
 
 interface LoaderProps {
   brandName: string;
@@ -13,7 +14,17 @@ export function Loader({ brandName, tagline, onExitStart }: LoaderProps) {
   const loaderRef = useRef<HTMLDivElement>(null);
   const [removed, setRemoved] = useState(false);
 
-  const handleComplete = useCallback(() => setRemoved(true), []);
+  useLayoutEffect(() => {
+    if (shouldSkipIntro()) {
+      onExitStart();
+      setRemoved(true);
+    }
+  }, [onExitStart]);
+
+  const handleComplete = useCallback(() => {
+    markIntroSeen();
+    setRemoved(true);
+  }, []);
   useLoaderAnimation(loaderRef, onExitStart, handleComplete);
 
   if (removed) return null;

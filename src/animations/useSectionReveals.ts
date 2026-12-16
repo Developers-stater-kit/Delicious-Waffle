@@ -1,7 +1,12 @@
 'use client';
 
 import { useEffect, type RefObject } from 'react';
-import { ensureGsapRegistered, gsap, prefersReducedMotion } from './registerGsap';
+import {
+  ensureGsapRegistered,
+  gsap,
+  prefersReducedMotion,
+  ScrollTrigger,
+} from './registerGsap';
 
 export function useHeadingReveal(containerRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -142,6 +147,9 @@ export function useInstagramAndFooterReveal(
       }
 
       if (footerRef.current) {
+        const wordmarkWrap = footerRef.current.querySelector<HTMLElement>(
+          '.dh-footer__wordmark-wrap'
+        );
         const letters = footerRef.current.querySelectorAll<HTMLElement>(
           '.dh-footer__letter'
         );
@@ -155,9 +163,9 @@ export function useInstagramAndFooterReveal(
               stagger: 0.03,
               ease: 'none',
               scrollTrigger: {
-                trigger: footerRef.current,
-                start: 'top 85%',
-                end: 'bottom bottom',
+                trigger: wordmarkWrap || footerRef.current,
+                start: 'top 95%',
+                end: wordmarkWrap ? 'bottom 95%' : 'bottom bottom',
                 scrub: true,
               },
             }
@@ -166,6 +174,15 @@ export function useInstagramAndFooterReveal(
       }
     });
 
-    return () => ctx.revert();
+    const handleRefresh = () => ScrollTrigger.refresh();
+    window.addEventListener('load', handleRefresh);
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(handleRefresh).catch(() => {});
+    }
+
+    return () => {
+      window.removeEventListener('load', handleRefresh);
+      ctx.revert();
+    };
   }, [igRef, footerRef]);
 }

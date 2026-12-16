@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isValidPhoneNumber } from '@/lib/validation/phone';
 
 const safeUrlOrPath = z
   .string()
@@ -165,8 +166,15 @@ export const siteConfigSchema = z.object({
 });
 
 export const orderSubmissionSchema = z.object({
-  customerName: z.string().trim().min(2).max(80),
-  customerPhone: z.string().trim().min(6).max(24),
+  customerName: z.string().trim().min(2, 'Please enter your name').max(80),
+  customerPhone: z
+    .string()
+    .trim()
+    .max(24)
+    .refine(
+      isValidPhoneNumber,
+      'Please enter a valid phone number (10–15 digits, numbers only)'
+    ),
   notes: z.string().trim().max(240).default(''),
   items: z
     .array(

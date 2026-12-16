@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent, type RefObject } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react';
 import Link from 'next/link';
 import type { SiteConfig } from '@/lib/cms/types';
 
@@ -11,6 +11,34 @@ interface FooterSectionProps {
 
 export function FooterSection({ footerRef, site }: FooterSectionProps) {
   const [message, setMessage] = useState('');
+  const wordmarkWrapRef = useRef<HTMLDivElement>(null);
+  const wordmarkRef = useRef<HTMLDivElement>(null);
+  const [wordmarkScale, setWordmarkScale] = useState(1);
+
+  useEffect(() => {
+    const wrap = wordmarkWrapRef.current;
+    const wordmark = wordmarkRef.current;
+    if (!wrap || !wordmark) return;
+
+    const fitWordmark = () => {
+      const available = wrap.clientWidth;
+      const needed = wordmark.scrollWidth;
+      if (available > 0 && needed > available) {
+        setWordmarkScale(available / needed);
+      } else {
+        setWordmarkScale(1);
+      }
+    };
+
+    fitWordmark();
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(fitWordmark).catch(() => {});
+    }
+
+    const observer = new ResizeObserver(fitWordmark);
+    observer.observe(wrap);
+    return () => observer.disconnect();
+  }, [site.brand.name]);
 
   const digitsOnly = site.footer.whatsappNumber.replace(/[^\d]/g, '');
   const buildWhatsappHref = (text: string) => {
@@ -112,16 +140,30 @@ export function FooterSection({ footerRef, site }: FooterSectionProps) {
           </div>
         </div>
 
-        <div className="dh-footer__wordmark" aria-label={site.brand.name}>
-          {wordmarkChars.map((ch, idx) => (
-            <span
-              key={`${ch}-${idx}`}
-              className="dh-footer__letter"
-              style={{ display: 'inline-block' }}
-            >
-              {ch}
-            </span>
-          ))}
+        <div ref={wordmarkWrapRef} className="dh-footer__wordmark-wrap">
+          <div
+            ref={wordmarkRef}
+            className="dh-footer__wordmark"
+            aria-label={site.brand.name}
+            style={
+              wordmarkScale < 1
+                ? {
+                    transform: `scale(${wordmarkScale.toFixed(4)})`,
+                    transformOrigin: 'left center',
+                  }
+                : undefined
+            }
+          >
+            {wordmarkChars.map((ch, idx) => (
+              <span
+                key={`${ch}-${idx}`}
+                className="dh-footer__letter"
+                style={{ display: 'inline-block' }}
+              >
+                {ch}
+              </span>
+            ))}
+          </div>
         </div>
 
         <div className="dh-footer__base">

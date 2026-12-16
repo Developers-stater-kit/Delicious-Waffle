@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type RefObject } from 'react';
+import { markIntroSeen, shouldSkipIntro } from '@/lib/navigation/introState';
 import { ensureGsapRegistered, gsap, prefersReducedMotion } from './registerGsap';
 
 export function useLoaderAnimation(
@@ -15,7 +16,7 @@ export function useLoaderAnimation(
 
   useEffect(() => {
     const el = loaderRef.current;
-    if (!el || prefersReducedMotion()) {
+    if (!el || prefersReducedMotion() || shouldSkipIntro()) {
       onExitRef.current();
       onCompleteRef.current();
       return;
@@ -51,7 +52,10 @@ export function useLoaderAnimation(
           { scaleX: 1, duration: 1.4 * scaleTime, ease: 'power2.inOut' },
           0.15 * scaleTime
         )
-        .add(() => onExitRef.current(), 1.6 * scaleTime)
+        .add(() => {
+          markIntroSeen();
+          onExitRef.current();
+        }, 1.6 * scaleTime)
         .to(
           el,
           {

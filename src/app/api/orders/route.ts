@@ -28,10 +28,10 @@ export async function POST(request: Request) {
     const body: unknown = await request.json();
     const parsed = orderSubmissionSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json(
-        { error: 'Please complete your name, phone, and cart items' },
-        { status: 400 }
-      );
+      const firstError =
+        parsed.error.issues[0]?.message ||
+        'Please complete your name, valid phone number, and cart items';
+      return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
     const menu = await getCollection<MenuItem[]>('menu');

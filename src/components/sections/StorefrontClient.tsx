@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { markStorefrontVisited } from '@/lib/navigation/introState';
 import { useLenisScroll } from '@/animations/useLenisScroll';
 import { usePointerEffects } from '@/animations/usePointerEffects';
 import {
@@ -34,6 +35,10 @@ export function StorefrontClient({ data }: { data: FullStorefrontPayload }) {
 
   const [heroReady, setHeroReady] = useState(false);
   const handleLoaderExit = useCallback(() => setHeroReady(true), []);
+
+  useEffect(() => {
+    markStorefrontVisited();
+  }, []);
 
   useLenisScroll(progressBarRef);
   usePointerEffects(cursorRef);

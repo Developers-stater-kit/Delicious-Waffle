@@ -131,7 +131,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     (order: OrderRecord | null) => {
       setLastOrderState(order);
       if (order) {
-        showToast(`Order ${order.id} confirmed`, false);
+        showToast(`Thanks for ordering! Ref: ${order.id}`, false);
       }
     },
     [showToast]

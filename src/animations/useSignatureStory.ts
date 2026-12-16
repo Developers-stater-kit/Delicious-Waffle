@@ -32,7 +32,7 @@ export function useSignatureStory(
       }
       const w = window.innerWidth;
       const h = window.innerHeight;
-      setIsPinnedMode(w >= 900 && h >= 560 && h <= 1300);
+      setIsPinnedMode(w >= 900 && h >= 560);
     };
 
     checkEligible();
@@ -174,9 +174,12 @@ export function useSignatureStory(
       },
     });
 
+    ScrollTrigger.refresh();
+
     return () => {
       st.kill();
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (section.isConnected) ScrollTrigger.refresh();
     };
   }, [isPinnedMode, sceneCount, sectionRef, stageRef]);
 
