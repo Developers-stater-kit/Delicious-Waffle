@@ -13,9 +13,11 @@ build/
 .env.local
 .env.*.local
 
-# Runtime uploaded media (keep directory structure)
+# Runtime uploaded media (keep directory structure and starter assets)
 public/uploads/*
 !public/uploads/.gitkeep
+!public/uploads/starter/
+!public/uploads/starter/**
 
 # Runtime orders & newsletter leads
 content/orders.json
