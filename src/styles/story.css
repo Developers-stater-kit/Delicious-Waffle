@@ -8,12 +8,14 @@
 }
 
 .dh-story--pinned {
-  min-height: 100vh;
+  height: calc(100vh + 2500px);
 }
 
 .dh-story__stage {
-  position: relative;
+  position: sticky;
+  top: 0;
   width: 100%;
+  height: 100vh;
   min-height: 100vh;
   overflow: hidden;
   display: flex;

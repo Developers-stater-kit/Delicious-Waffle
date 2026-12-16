@@ -165,8 +165,7 @@ export function useSignatureStory(
     const st = ScrollTrigger.create({
       trigger: section,
       start: 'top top',
-      end: '+=2500',
-      pin: stage,
+      end: 'bottom bottom',
       scrub: true,
       onUpdate: (self) => {
         targetP = self.progress * (sceneCount - 1);

@@ -71,8 +71,9 @@ export async function POST(request: Request) {
 
     await appendOrderRecord(record);
     return NextResponse.json({ order: record }, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: 'Could not place order' }, { status: 400 });
+  } catch (err) {
+    console.error('Failed to place order:', err);
+    return NextResponse.json({ error: 'Could not place order' }, { status: 500 });
   }
 }
 
