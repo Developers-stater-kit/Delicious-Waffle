@@ -102,6 +102,7 @@ export function Navbar({ brandName }: { brandName: string }) {
 
       <div
         id="mobile-nav-overlay"
+        data-lenis-prevent
         className={`dh-mobile-overlay ${menuOpen ? 'is-open' : ''}`}
         aria-hidden={!menuOpen}
       >

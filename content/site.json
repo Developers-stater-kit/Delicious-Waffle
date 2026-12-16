@@ -58,9 +58,9 @@
   "findUs": {
     "eyebrow": "Find us",
     "heading": "Come hungry.",
-    "addressLine1": "Your Café Street Address (Edit in /admin)",
+    "addressLine1": "Your Café Street Address",
     "addressLine2": "Neighbourhood, City · PIN",
-    "phone": "Add phone in /admin",
+    "phone": "+91 00000 00000",
     "email": "hello@delicioushouse.example",
     "googleMapsUrl": "https://maps.google.com",
     "googleMapsEmbedUrl": "",

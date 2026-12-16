@@ -88,12 +88,13 @@ export function CartDrawer({ currency }: CartDrawerProps) {
   return (
     <div
       className="dh-drawer-backdrop"
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-label="Your waffle order"
       onClick={closeDrawer}
     >
-      <div className="dh-drawer" onClick={(e) => e.stopPropagation()}>
+      <div className="dh-drawer" data-lenis-prevent onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h2 className="dh-menu-card__name" style={{ fontSize: 28 }}>
             Your tray

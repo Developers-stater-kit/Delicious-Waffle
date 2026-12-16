@@ -156,7 +156,7 @@ export function SignatureStory({ signatures, menu }: SignatureStoryProps) {
                     src={sig.image}
                     alt={sig.imageAlt}
                     className="dh-story__img"
-                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </div>

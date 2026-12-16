@@ -1,7 +1,12 @@
 'use client';
 
 import { useEffect, type RefObject } from 'react';
-import { ensureGsapRegistered, gsap, prefersReducedMotion } from './registerGsap';
+import {
+  ensureGsapRegistered,
+  gsap,
+  prefersReducedMotion,
+  ScrollTrigger,
+} from './registerGsap';
 
 const CARD_OFFSETS = [
   { xPercent: 163, y: 200, rotation: -16 },
@@ -108,6 +113,8 @@ export function useReviewsFanOut(sectionRef: RefObject<HTMLElement | null>) {
 
       if (isDesktop) {
         const cards = root.querySelectorAll<HTMLElement>('.dh-review-card');
+        const floatTweens: gsap.core.Tween[] = [];
+
         cards.forEach((card, idx) => {
           const offset = CARD_OFFSETS[idx % CARD_OFFSETS.length];
           gsap.fromTo(
@@ -153,15 +160,28 @@ export function useReviewsFanOut(sectionRef: RefObject<HTMLElement | null>) {
             }
           );
 
-          // Continuous gentle alternating float
-          gsap.to(card, {
-            y: -14,
-            duration: 7,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-            delay: idx * 0.9,
-          });
+          // Gentle float using yPercent (non-conflicting with y) and only active when visible
+          floatTweens.push(
+            gsap.to(card, {
+              yPercent: -3.5,
+              duration: 6,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut',
+              delay: idx * 0.8,
+              paused: true,
+            })
+          );
+        });
+
+        ScrollTrigger.create({
+          trigger: root,
+          start: 'top bottom',
+          end: 'bottom top',
+          onEnter: () => floatTweens.forEach((t) => t.play()),
+          onEnterBack: () => floatTweens.forEach((t) => t.play()),
+          onLeave: () => floatTweens.forEach((t) => t.pause()),
+          onLeaveBack: () => floatTweens.forEach((t) => t.pause()),
         });
       }
     }, sectionRef);

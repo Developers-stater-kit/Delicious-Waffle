@@ -34,12 +34,14 @@
 .dh-story__bg-layer--strawberry {
   background-color: var(--scene-berry-bg);
   clip-path: circle(0% at 72% 52%);
+  will-change: clip-path;
   z-index: 2;
 }
 
 .dh-story__bg-layer--biscoff {
   background-color: var(--scene-biscoff-bg);
   clip-path: circle(0% at 72% 52%);
+  will-change: clip-path;
   z-index: 3;
 }
 
@@ -58,6 +60,7 @@
   opacity: 0.18;
   pointer-events: none;
   white-space: nowrap;
+  will-change: transform, opacity;
   z-index: 4;
 }
 
@@ -87,6 +90,7 @@
 .dh-story__visual-item {
   grid-area: 1 / 1;
   width: 100%;
+  will-change: transform, opacity;
 }
 
 .dh-story__visual-item {
@@ -99,7 +103,7 @@
   aspect-ratio: 1 / 1;
   border-radius: var(--r-pill);
   overflow: hidden;
-  filter: drop-shadow(0 28px 44px rgba(15, 7, 3, 0.42));
+  box-shadow: 0 28px 44px rgba(15, 7, 3, 0.42);
 }
 
 .dh-story__img {

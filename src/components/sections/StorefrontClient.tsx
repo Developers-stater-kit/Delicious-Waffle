@@ -30,11 +30,12 @@ export function StorefrontClient({ data }: { data: FullStorefrontPayload }) {
   const igRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   const [heroReady, setHeroReady] = useState(false);
   const handleLoaderExit = useCallback(() => setHeroReady(true), []);
 
-  useLenisScroll();
+  useLenisScroll(progressBarRef);
   usePointerEffects(cursorRef);
   useHeadingReveal(mainRef);
   useInstagramAndFooterReveal(igRef, footerRef);
@@ -42,6 +43,7 @@ export function StorefrontClient({ data }: { data: FullStorefrontPayload }) {
   return (
     <ThemeProvider>
       <CartProvider>
+        <div ref={progressBarRef} className="dh-scroll-progress" aria-hidden="true" />
         <div ref={cursorRef} className="dh-cursor" aria-hidden="true" />
 
         <Loader

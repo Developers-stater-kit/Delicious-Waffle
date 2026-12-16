@@ -158,6 +158,7 @@
 .dh-marquee__track {
   display: inline-flex;
   align-items: center;
+  will-change: transform;
   gap: var(--sp-6);
   font-family: var(--font-space-grotesk), sans-serif;
   font-weight: 700;

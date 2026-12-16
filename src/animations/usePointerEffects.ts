@@ -35,12 +35,35 @@ export function usePointerEffects(cursorRef: RefObject<HTMLDivElement | null>) {
     };
 
     const tick = () => {
-      curX += (targetX - curX) * 0.2;
-      curY += (targetY - curY) * 0.2;
+      const dx = targetX - curX;
+      const dy = targetY - curY;
+      if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15) {
+        curX = targetX;
+        curY = targetY;
+        if (cursor) {
+          cursor.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
+        }
+        rafId = 0;
+        return;
+      }
+
+      curX += dx * 0.24;
+      curY += dy * 0.24;
       if (cursor) {
         cursor.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
       }
       rafId = window.requestAnimationFrame(tick);
+    };
+
+    const startCursorTick = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const onPointerMoveWithWake = (e: PointerEvent) => {
+      onPointerMove(e);
+      startCursorTick();
     };
 
     // Magnetic buttons
@@ -65,12 +88,11 @@ export function usePointerEffects(cursorRef: RefObject<HTMLDivElement | null>) {
       });
     });
 
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    rafId = window.requestAnimationFrame(tick);
+    window.addEventListener('pointermove', onPointerMoveWithWake, { passive: true });
 
     return () => {
-      window.removeEventListener('pointermove', onPointerMove);
-      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('pointermove', onPointerMoveWithWake);
+      if (rafId) window.cancelAnimationFrame(rafId);
       cleanups.forEach((fn) => fn());
     };
   }, [cursorRef]);

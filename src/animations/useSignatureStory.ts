@@ -50,6 +50,9 @@ export function useSignatureStory(
     let targetP = 0;
     let currentP = 0;
     let rafId = 0;
+    let lastTime = 0;
+    let lastHudColor = '';
+    const lastCopyHidden = new Array<boolean>(sceneCount).fill(false);
 
     const strawberryBg = stage.querySelector<HTMLElement>('.dh-story__bg-layer--strawberry');
     const biscoffBg = stage.querySelector<HTMLElement>('.dh-story__bg-layer--biscoff');
@@ -80,8 +83,12 @@ export function useSignatureStory(
       }
 
       if (hudEl) {
-        hudEl.style.color =
+        const nextColor =
           easedP < 0.65 ? '#FFF1DC' : easedP < 1.65 ? '#3D0F1C' : '#2A1408';
+        if (nextColor !== lastHudColor) {
+          lastHudColor = nextColor;
+          hudEl.style.color = nextColor;
+        }
       }
 
       for (let i = 0; i < sceneCount; i++) {
@@ -104,11 +111,15 @@ export function useSignatureStory(
         if (copy) {
           const op = clamp(1 - absD * 2.6, 0, 1);
           const ty = d * -110;
+          const isHidden = absD >= 0.35;
           const titleEl = copy.querySelector<HTMLElement>('.dh-story__title');
           copy.style.transform = `translate3d(0, ${ty}px, 0)`;
           copy.style.opacity = String(op);
-          copy.style.pointerEvents = absD < 0.35 ? 'auto' : 'none';
-          copy.setAttribute('aria-hidden', absD >= 0.35 ? 'true' : 'false');
+          if (isHidden !== lastCopyHidden[i]) {
+            lastCopyHidden[i] = isHidden;
+            copy.style.pointerEvents = isHidden ? 'none' : 'auto';
+            copy.setAttribute('aria-hidden', isHidden ? 'true' : 'false');
+          }
           if (titleEl) {
             titleEl.style.transform = `skewY(${d * -4}deg)`;
           }
@@ -123,11 +134,33 @@ export function useSignatureStory(
       }
     };
 
-    const tick = () => {
-      currentP += (targetP - currentP) * 0.11;
+    const tick = (now: number) => {
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
+      const alpha = 1 - Math.exp(-16 * dt);
+      const diff = targetP - currentP;
+
+      if (Math.abs(diff) <= 0.0004) {
+        currentP = targetP;
+        applySceneTransforms(currentP);
+        rafId = 0;
+        lastTime = 0;
+        return;
+      }
+
+      currentP += diff * alpha;
       applySceneTransforms(currentP);
       rafId = window.requestAnimationFrame(tick);
     };
+
+    const scheduleTick = () => {
+      if (!rafId) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    applySceneTransforms(0);
 
     const st = ScrollTrigger.create({
       trigger: section,
@@ -137,14 +170,13 @@ export function useSignatureStory(
       scrub: true,
       onUpdate: (self) => {
         targetP = self.progress * (sceneCount - 1);
+        scheduleTick();
       },
     });
 
-    rafId = window.requestAnimationFrame(tick);
-
     return () => {
       st.kill();
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [isPinnedMode, sceneCount, sectionRef, stageRef]);
 

@@ -108,11 +108,6 @@ export function FooterSection({ footerRef, site }: FooterSectionProps) {
               <li>
                 <a href="#find-us">Find us</a>
               </li>
-              <li>
-                <Link href="/admin" style={{ color: 'var(--butter)' }}>
-                  Studio Admin
-                </Link>
-              </li>
             </ul>
           </div>
         </div>

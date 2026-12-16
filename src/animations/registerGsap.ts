@@ -8,6 +8,8 @@ let registered = false;
 export function ensureGsapRegistered(): void {
   if (typeof window !== 'undefined' && !registered) {
     gsap.registerPlugin(ScrollTrigger);
+    gsap.defaults({ force3D: true });
+    ScrollTrigger.config({ ignoreMobileResize: true });
     registered = true;
   }
 }

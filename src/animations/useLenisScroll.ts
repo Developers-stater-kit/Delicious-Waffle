@@ -1,32 +1,60 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, type RefObject } from 'react';
 import Lenis from 'lenis';
-import { ensureGsapRegistered, prefersReducedMotion, ScrollTrigger } from './registerGsap';
+import {
+  clamp,
+  ensureGsapRegistered,
+  gsap,
+  prefersReducedMotion,
+  ScrollTrigger,
+} from './registerGsap';
 
-export function useLenisScroll() {
+export function useLenisScroll(progressBarRef?: RefObject<HTMLDivElement | null>) {
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    const updateProgress = (progress: number) => {
+      const bar = progressBarRef?.current;
+      if (bar) {
+        bar.style.transform = `scaleX(${clamp(progress, 0, 1).toFixed(4)})`;
+      }
+    };
+
+    if (prefersReducedMotion()) {
+      const onNativeScroll = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        updateProgress(max > 0 ? window.scrollY / max : 0);
+      };
+      onNativeScroll();
+      window.addEventListener('scroll', onNativeScroll, { passive: true });
+      return () => window.removeEventListener('scroll', onNativeScroll);
+    }
+
     ensureGsapRegistered();
 
     const lenis = new Lenis({
-      duration: 1.1,
+      lerp: 0.12,
       smoothWheel: true,
+      wheelMultiplier: 1.05,
+      touchMultiplier: 1.15,
+      anchors: true,
     });
 
-    const onScroll = () => ScrollTrigger.update();
-    lenis.on('scroll', onScroll);
-
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
+    const onScroll = (instance: Lenis) => {
+      ScrollTrigger.update();
+      updateProgress(instance.progress);
     };
-    rafId = window.requestAnimationFrame(raf);
+    const unsubscribeScroll = lenis.on('scroll', onScroll);
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      unsubscribeScroll();
+      gsap.ticker.remove(tick);
       lenis.destroy();
     };
-  }, []);
+  }, [progressBarRef]);
 }

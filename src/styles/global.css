@@ -57,6 +57,13 @@
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Scrollbar */
+  --scrollbar-track: #F6E9D2;
+  --scrollbar-thumb: rgba(43, 24, 16, 0.34);
+  --scrollbar-thumb-hover: #C7324F;
+  --scrollbar-thumb-active: #2B1810;
+  color-scheme: light;
 }
 
 [data-theme='dark'] {
@@ -68,6 +75,11 @@
   --line: rgba(255, 241, 220, 0.16);
   --accent: #FF8DA5;
   --butter: #FFD25A;
+  --scrollbar-track: #140B07;
+  --scrollbar-thumb: rgba(255, 241, 220, 0.28);
+  --scrollbar-thumb-hover: #FFD25A;
+  --scrollbar-thumb-active: #FF8DA5;
+  color-scheme: dark;
 }
 
 *,
@@ -79,9 +91,65 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+html:not(.lenis) {
+  scroll-behavior: smooth;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+html::-webkit-scrollbar,
+.dh-drawer::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+html::-webkit-scrollbar-track,
+.dh-drawer::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+html::-webkit-scrollbar-thumb,
+.dh-drawer::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 2.5px solid transparent;
+  background-clip: content-box;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+.dh-drawer::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+html::-webkit-scrollbar-thumb:active,
+.dh-drawer::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active);
+}
+
+.dh-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 940;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--butter) 0%, var(--accent) 100%);
+  will-change: transform;
 }
 
 body {
@@ -192,6 +260,12 @@ button {
 
 .dh-btn:active {
   transform: scale(0.96);
+}
+
+[data-magnetic] {
+  transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out), transform 0.14s var(--ease-out);
+  will-change: transform;
 }
 
 .dh-btn--primary {
