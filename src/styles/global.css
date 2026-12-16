@@ -4,6 +4,11 @@
    ========================================================================== */
 
 :root {
+  --font-bricolage: 'Bricolage Grotesque';
+  --font-manrope: 'Manrope';
+  --font-space-grotesk: 'Space Grotesk';
+  --font-fraunces: 'Fraunces';
+
   --bg: #FFF6E6;
   --surface: #FFFFFF;
   --surface-2: #FCEBCB;
